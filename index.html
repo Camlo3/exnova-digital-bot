@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Panel de señales EUR/USD M1 para cuenta demo.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <title>Exnova Digital Bot</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;background:#0b1220;color:#eef3ff;font:16px system-ui, sans-serif}
+    main{max-width:720px;margin:auto;padding:24px 18px}
+    header{padding:22px 0;border-bottom:1px solid #29364b}
+    h1{font-size:25px;margin:0 0 6px} .muted{color:#aab8cc}
+    .card{background:#141f31;border:1px solid #29364b;border-radius:16px;padding:18px;margin-top:18px}
+    .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .value{font-size:24px;font-weight:700;margin:8px 0}
+    .pill{display:inline-block;padding:6px 10px;border-radius:99px;background:#26354b;color:#dce8ff;font-size:13px}
+    button{border:0;border-radius:10px;background:#2563eb;color:white;padding:12px 16px;font-weight:700;font-size:15px}
+    button:disabled{opacity:.5} footer{font-size:13px;line-height:1.5;color:#9eacc0;margin:22px 0}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="pill">PANEL DEMO · M1</span>
+    <h1>Exnova Digital Bot</h1>
+    <div class="muted">EUR/USD · Señales de apoyo</div>
+  </header>
+  <section class="card">
+    <div class="row"><span class="muted">Estado del panel</span><span class="pill" id="status">Listo para configurar</span></div>
+    <div class="value">EUR/USD</div>
+    <div class="muted">Temporalidad: 1 minuto · Vencimiento previsto: 60 segundos</div>
+  </section>
+  <section class="card">
+    <div class="muted">Señal</div>
+    <div class="value" id="signal">ESPERANDO DATOS</div>
+    <p class="muted" id="detail">Este panel no recibe todavía cotizaciones ni está conectado a Exnova.</p>
+    <button id="refresh" type="button">Actualizar estado</button>
+  </section>
+  <section class="card">
+    <strong>Uso seguro</strong>
+    <p class="muted">Utiliza únicamente la cuenta demo. No introduzcas contraseñas ni claves de Exnova aquí. No se envían órdenes ni se realizan operaciones automáticamente.</p>
+  </section>
+  <footer>La instalación añade este panel a la pantalla de inicio. Para generar señales reales se necesita configurar una fuente externa de datos y validar la estrategia; ninguna señal garantiza resultados.</footer>
+</main>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+  }
+  document.getElementById("refresh").addEventListener("click", () => {
+    document.getElementById("status").textContent = "Panel activo";
+    document.getElementById("signal").textContent = "ESPERANDO DATOS";
+    document.getElementById("detail").textContent = "No hay una fuente de cotizaciones configurada. No se emite señal sin datos verificables.";
+  });
+</script>
+</body>
+</html>
